@@ -1,0 +1,27 @@
+﻿<Page
+    x:Class="IPOkemon_RHL_EGV.Paginas.InicioPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:IPOkemon_RHL_EGV.Paginas">
+
+    <Page.Resources>
+        <FontFamily x:Key="PokemonFont">/Assets/PokemonSolidNormal-xyWR.ttf#Pokemon Solid</FontFamily>
+    </Page.Resources>
+
+    <Grid>
+        
+        <Image Source="ms-appx:///Assets/fondoPokemon.jpg" Stretch="UniformToFill" />
+
+        
+        <TextBlock Text="¡Bienvenido a IPOkemon 2025!"
+                   FontSize="48"
+                   FontFamily="{StaticResource PokemonFont}"
+                   Foreground="Red"
+                   FontWeight="Bold"
+                   TextAlignment="Center"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   Margin="0,80,0,0"
+                   TextWrapping="Wrap" />
+    </Grid>
+</Page>

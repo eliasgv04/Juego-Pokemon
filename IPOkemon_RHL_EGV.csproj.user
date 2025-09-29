@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <AppIconSource>C:\Users\34643\Downloads\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\Assets\pokeball.png</AppIconSource>
+    <SplashScreenSource>C:\Users\34643\Downloads\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\Assets\pokeball.png</SplashScreenSource>
+    <Source>C:\Users\34643\Downloads\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\Assets\pokeball.png</Source>
+    <SmallTileSource>C:\Users\34643\Downloads\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\Assets\pokeball.png</SmallTileSource>
+    <MediumTileSource>C:\Users\34643\Downloads\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\Assets\pokeball.png</MediumTileSource>
+    <WideTileSource>C:\Users\34643\Downloads\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\Assets\pokeball.png</WideTileSource>
+    <LargeTileSource>C:\Users\34643\Downloads\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\Assets\pokeball.png</LargeTileSource>
+    <PackageLogoSource>C:\Users\34643\Downloads\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\IPOkemon_RHL_EGV\Assets\pokeball.png</PackageLogoSource>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+</Project>

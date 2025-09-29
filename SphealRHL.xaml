@@ -1,0 +1,565 @@
+﻿<UserControl
+    x:Class="ProyectoUWPenBlanco.SphealRHL"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:ProyectoUWPenBlanco"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    d:DesignHeight="300"
+    d:DesignWidth="400">
+    
+    <UserControl.Resources>
+        <Storyboard x:Name="AnimAtaqueDebil">
+            <!-- Cola -->
+            <DoubleAnimation Storyboard.TargetName="ColaTransform"
+                     Storyboard.TargetProperty="Rotation"
+                     From="0" To="25"
+                     Duration="0:0:0.2" AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="ColaTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     From="1" To="1.2"
+                     Duration="0:0:0.2" AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="ColaTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     From="1" To="1.2"
+                     Duration="0:0:0.2" AutoReverse="True"/>
+
+            <!-- Aleta derecha -->
+            <DoubleAnimation Storyboard.TargetName="AletaDerTransform"
+                     Storyboard.TargetProperty="Rotation"
+                     From="0" To="15"
+                     Duration="0:0:0.2" AutoReverse="True"/>
+
+            <!-- Aleta izquierda -->
+            <DoubleAnimation Storyboard.TargetName="AletaIzqTransform"
+                     Storyboard.TargetProperty="Rotation"
+                     From="0" To="-15"
+                     Duration="0:0:0.2" AutoReverse="True"/>
+            <!-- Agrandar Ojo Derecho -->
+            <DoubleAnimation Storyboard.TargetName="OjoDerTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 From="1" To="1.3"
+                 Duration="0:0:0.4"
+                 AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="OjoDerTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 From="1" To="1.3"
+                 Duration="0:0:0.4"
+                 AutoReverse="True"/>
+
+            <!-- Agrandar Ojo Izquierdo -->
+            <DoubleAnimation Storyboard.TargetName="OjoIzqTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 From="1" To="1.3"
+                 Duration="0:0:0.4"
+                 AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="OjoIzqTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 From="1" To="1.3"
+                 Duration="0:0:0.4"
+                 AutoReverse="True"/>
+
+            <!-- Agrandar Pupila Derecha -->
+            <DoubleAnimation Storyboard.TargetName="PupilaDerTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 From="1" To="1.5"
+                 Duration="0:0:0.4"
+                 AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="PupilaDerTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 From="1" To="1.5"
+                 Duration="0:0:0.4"
+                 AutoReverse="True"/>
+
+            <!-- Agrandar Pupila Izquierda -->
+            <DoubleAnimation Storyboard.TargetName="PupilaIzqTransform"
+                 Storyboard.TargetProperty="ScaleX"
+                 From="1" To="1.5"
+                 Duration="0:0:0.4"
+                 AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="PupilaIzqTransform"
+                 Storyboard.TargetProperty="ScaleY"
+                 From="1" To="1.5"
+                 Duration="0:0:0.4"
+                 AutoReverse="True"/>
+
+        </Storyboard>
+
+
+        <Storyboard x:Name="AnimAtaqueFuerte">
+            <!-- Movimiento del Pokémon -->
+            <DoubleAnimation Storyboard.TargetName="PokemonTransform"
+                     Storyboard.TargetProperty="TranslateX"
+                     From="0" To="60" Duration="0:0:0.1" AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="PokemonTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     From="1" To="1.2" Duration="0:0:0.1" AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="PokemonTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     From="1" To="1.2" Duration="0:0:0.1" AutoReverse="True"/>
+
+            <!-- Bola de agua hacia la izquierda -->
+            <DoubleAnimation Storyboard.TargetName="BolaAguaTransform"
+                     Storyboard.TargetProperty="TranslateX"
+                     From="0" To="-500" Duration="0:0:0.7" />
+
+            <!-- Escala de la bola -->
+            <DoubleAnimation Storyboard.TargetName="BolaAguaTransform"
+                     Storyboard.TargetProperty="ScaleX"
+                     From="1" To="3" Duration="0:0:0.7" />
+            <DoubleAnimation Storyboard.TargetName="BolaAguaTransform"
+                     Storyboard.TargetProperty="ScaleY"
+                     From="1" To="3" Duration="0:0:0.7" />
+
+            <!-- Ocultar bola al terminar -->
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="BolaAgua"
+                                   Storyboard.TargetProperty="Visibility"
+                                   BeginTime="0:0:0.6">
+                <DiscreteObjectKeyFrame KeyTime="0:0:0" Value="Collapsed"/>
+            </ObjectAnimationUsingKeyFrames>
+        </Storyboard>
+
+
+
+
+        <Storyboard x:Name="AnimEscudoMostrar">
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Escudo"
+                                       Storyboard.TargetProperty="Visibility">
+                <DiscreteObjectKeyFrame KeyTime="0:0:0">
+                    <DiscreteObjectKeyFrame.Value>
+                        <Visibility>Visible</Visibility>
+                    </DiscreteObjectKeyFrame.Value>
+                </DiscreteObjectKeyFrame>
+            </ObjectAnimationUsingKeyFrames>
+        </Storyboard>
+
+        <!-- Storyboard para ocultar el escudo -->
+        <Storyboard x:Name="AnimEscudoOcultar">
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Escudo"
+                                       Storyboard.TargetProperty="Visibility">
+                <DiscreteObjectKeyFrame KeyTime="0:0:0">
+                    <DiscreteObjectKeyFrame.Value>
+                        <Visibility>Collapsed</Visibility>
+                    </DiscreteObjectKeyFrame.Value>
+                </DiscreteObjectKeyFrame>
+            </ObjectAnimationUsingKeyFrames>
+        </Storyboard>
+
+
+
+
+        <Storyboard x:Name="AnimDescanso">
+            <DoubleAnimation Storyboard.TargetName="PokemonEntero"
+                         Storyboard.TargetProperty="(Canvas.Top)"
+                         From="64" To="80" Duration="0:0:0.5" AutoReverse="True"/>
+            <DoubleAnimation Storyboard.TargetName="PokemonEntero"
+                         Storyboard.TargetProperty="Opacity"
+                         From="1" To="0.7" Duration="0:0:0.5" AutoReverse="True"/>
+        </Storyboard>
+
+        <Storyboard x:Name="AnimHerido" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="PokemonTransform"
+                     Storyboard.TargetProperty="TranslateX"
+                     From="0" To="10"
+                     Duration="0:0:0.1"
+                     AutoReverse="True" />
+            <DoubleAnimation Storyboard.TargetName="PokemonEntero"
+                     Storyboard.TargetProperty="Opacity"
+                     From="1" To="0.5"
+                     Duration="0:0:0.2"
+                     AutoReverse="True" />
+        </Storyboard>
+
+
+
+
+
+        <Storyboard x:Name="AnimCansado">
+            <DoubleAnimation Storyboard.TargetName="PokemonEntero"
+                   Storyboard.TargetProperty="(Canvas.Top)"
+                   From="64" To="90" Duration="0:0:0.5" AutoReverse="True" RepeatBehavior="Forever"/>
+
+            <DoubleAnimation Storyboard.TargetName="PokemonEntero"
+                   Storyboard.TargetProperty="Opacity"
+                   From="1" To="0.6" Duration="0:0:0.5" AutoReverse="True" RepeatBehavior="Forever"/>
+        </Storyboard>
+
+        <Storyboard x:Name="AnimDerrotado" FillBehavior="Stop">
+            <DoubleAnimation Storyboard.TargetName="PokemonEntero"
+                     Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)"
+                     From="1" To="0" Duration="0:0:1"/>
+            <DoubleAnimation Storyboard.TargetName="PokemonEntero"
+                     Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)"
+                     From="1" To="0" Duration="0:0:1"/>
+            <DoubleAnimation Storyboard.TargetName="PokemonEntero"
+                     Storyboard.TargetProperty="Opacity"
+                     From="1" To="0" Duration="0:0:1"/>
+            <!-- Ocultar Pokémon después de la animación -->
+            <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PokemonEntero"
+                                   Storyboard.TargetProperty="Visibility">
+                <DiscreteObjectKeyFrame KeyTime="0:0:1" Value="Collapsed"/>
+            </ObjectAnimationUsingKeyFrames>
+        </Storyboard>
+
+        <Storyboard x:Name="AnimIdle" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="PokemonTransform"
+                     Storyboard.TargetProperty="TranslateY"
+                     From="0" To="6"
+                     Duration="0:0:1" />
+
+            <DoubleAnimation Storyboard.TargetName="ColaTransform"
+                     Storyboard.TargetProperty="Rotation"
+                     From="0" To="10"
+                     Duration="0:0:1" />
+        </Storyboard>
+
+
+
+
+
+
+    </UserControl.Resources>
+
+
+    <Grid>
+            <!-- Fondo -->
+        <Image x:Name="Fondo"
+               Source="Assets/paisajePokemon.jpg"
+               Stretch="UniformToFill"
+               HorizontalAlignment="Center"
+               VerticalAlignment="Center"/>
+
+        <Viewbox Stretch="Uniform"
+         HorizontalAlignment="Center"
+         VerticalAlignment="Center">
+            <Grid Width="800" Height="600">
+
+                <Canvas x:Name="PokemonEntero" Width="320" Height="208" Canvas.Top="64" HorizontalAlignment="Center">
+                    <Canvas.RenderTransform>
+                        <TransformGroup x:Name="GrupoTransformSpheal">
+                            <CompositeTransform x:Name="PokemonTransform" ScaleX="0.8" ScaleY="0.8"/>
+                        </TransformGroup>
+                    </Canvas.RenderTransform>
+
+
+
+
+
+
+
+                    <!-- Cola con su propio RenderTransform para rotarla de forma independiente -->
+            <Path x:Name="Cola"
+                  Height="104"
+                  Width="137"
+                  Fill="#FFB4C8E1"
+                  Stroke="#FF141212"
+                  Stretch="Fill"
+                  Canvas.Left="293"
+                  Canvas.Top="201"
+                  RenderTransformOrigin="0.5,0.5"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Top"
+                  Data="M544.73333,266.97333 L552.93915,267.69694 556.25566,268.13592 559.99171,268.52733 562.80602,268.91067 566.18629,269.55969 569.01262,270.08041 572.14871,271.05052 574.82252,271.73343 577.12935,272.83002 579.18783,273.86292 580.57274,275.03238 584.41269,275.18819 586.60017,275.34702 590.22521,275.62056 595.43151,276.4795 599.03109,277.36475 600.51505,277.91564 602.80174,278.76453 605.15453,279.31685 609.53508,279.86615 613.93959,280.78093 618.57029,282.46921 622.97019,284.13656 626.17081,285.66287 627.85049,286.65342 630.33384,288.61527 633.03436,290.83511 633.69408,294.2553 633.13809,296.55306 630.91407,299.44464 628.0835,302.80602 624.84856,305.54723 622.01799,307.7964 618.58087,309.03291 615.95249,311.45577 613.52628,312.45812 609.88698,314.16529 605.84331,315.51615 602.60837,316.75339 599.17125,318.11049 593.10575,320.42354 590.67955,321.07086 583.60312,322.9078 580.166,324.03245 571.06774,325.63128 562.77822,325.92161 554.08433,326.92789 545.59262,327.21876 537.50528,327.98822 529.25326,328.16169 523.22,328.33565 515.16245,328.14917 507.91888,327.18662 501.8837,326.22408 498.48705,325.50217 495.89471,325.14121 497.76919,323.60715 500.20094,322.16333 502.73402,320.85989 504.22009,319.45617 506.17901,316.86933 508.61076,315.18487 511.44781,313.3801 512.86633,311.93628 515.09544,308.56737 517.52719,306.52195 518.54042,304.8375 521.17482,301.10763 522.59334,299.42317 524.61981,296.08434 526.03833,294.64052 527.86214,292.47479 529.07802,290.18874 530.69919,288.26365 531.91507,285.61665 533.94153,283.08996 535.5627,279.84137 536.77857,277.55532 538.60239,275.14896 539.81827,272.98323 540.4262,269.61431 541.03414,267.5689 542.25002,266.12508z">
+                <Path.RenderTransform>
+                    <CompositeTransform x:Name="ColaTransform"/>
+                </Path.RenderTransform>
+
+            </Path>
+
+
+
+
+            <Path x:Name="AletaDer"
+      Fill="#FFF9F2E3"
+      Height="63"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="106"
+      HorizontalAlignment="Left"
+      Canvas.Left="208"
+      Canvas.Top="285"
+      VerticalAlignment="Top"
+      Data="M412.6,374.84 L426.10001,386.18 444.89616,398.07668 471.67069,405.69429 493.74446,410.81011 509.86934,406.95332 522.10647,398.16063 517.6219,384.57191 507.60988,371.78254 496.76353,356.51174 485.08284,348.20611 471.73348,352.99229 447.53777,359.45464 425.84507,367.53258 z">
+                <Path.RenderTransform>
+                    <CompositeTransform x:Name="AletaDerTransform"/>
+                </Path.RenderTransform>
+            </Path>
+
+            <Path x:Name="AletaIzq"
+      Fill="#FFF9F2E3"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="53"
+      Height="35"
+      Canvas.Left="11"
+      Canvas.Top="268"
+      Data="M238.96667,331.77333 L232.16666,336.24668 225.88475,344.23156 219.77986,355.41376 216.21179,365.32772 226.56691,368.83975 235.66885,369.59606 245.56227,369.23267 255.41099,367.45278 265.27611,363.15137 266.78076,361.96478 260.88105,354.99353 254.39785,348.46726 249.72994,344.01753 243.7654,337.49125 z">
+                <Path.RenderTransform>
+                    <CompositeTransform x:Name="AletaIzqTransform"/>
+                </Path.RenderTransform>
+            </Path>
+
+            <Path x:Name="OrejaIzq"
+      Fill="#FFB4C8E1"
+      Stroke="#FF000009"
+      Stretch="Fill"
+      Width="46"
+      Height="22"
+      Canvas.Left="90"
+      VerticalAlignment="Top"
+      Data="M295.625,85.415 L294.65,81.330001 295.74688,77.158197 298.62623,73.045274 300.9374,70.071384 304.42168,67.324873 309.22611,65.731939 314.97246,64.959381 320.8716,64.876585 327.1705,65.282465 331.9084,66.260485 337.01734,67.825316 341.05896,69.683554 343.51753,71.541791 344.1006,72.030801 337.86432,73.106623 331.82036,73.693435 326.76541,75.062662 320.72144,76.138484 313.79836,78.094523 308.8533,79.561553 302.80934,81.9088 298.85329,83.571434 z"/>
+
+            <Canvas x:Name="CuerpoEntero" Height="327" Width="340" HorizontalAlignment="Left" Canvas.Top="4" VerticalAlignment="Top">
+                <Path x:Name="Cuerpo" Height="327" Stroke="Black" Stretch="Fill" Width="340" Fill="#FFB4C8E1" HorizontalAlignment="Left" VerticalAlignment="Top" Opacity="0.998"
+          Data="M345.025,69.59 L336.44999,70.679996 327.04129,72.631086 319.77682,74.749716 310.86983,78.325405 299.5848,84.51116 287.90019,91.934442 277.67299,99.558152 271.42219,106.66489 265.55696,113.69852 261.79145,119.20159 250.25435,119.66604 241.40444,124.4499 235.83022,129.81756 231.92049,138.41075 230.04314,144.71753 230.66905,151.76342 235.30541,159.78332 232.19132,164.75987 230.39859,169.78978 226.56586,178.67416 222.60179,191.58422 219.80399,203.6316 216.44157,214.28579 216.14093,224.51556 215.56142,235.35505 215.90819,244.96091 216.18562,256.58853 217.38778,269.195 218.31252,277.9702 221.73406,289.84041 225.15559,303.05013 229.59434,316.60469 235.58203,328.43902 240.94553,338.04201 245.2918,345.08886 254.21554,357.17784 263.37047,366.51381 276.22435,378.34289 291.85245,388.68612 308.56713,397.26449 323.91781,402.9722 343.24487,409.21912 363.21925,413.33406 373.71679,413.61606 383.86741,414.21784 398.08556,413.43604 408.43942,413.11694 418.15287,410.13867 422.21863,407.79861 423.75459,406.8679 430.47751,403.76554 434.78824,401.35456 440.0212,398.09266 445.98825,394.5471 454.56731,391.17883 460.36422,389.47696 466.91092,386.92416 474.76171,384.93865 481.87885,383.23678 484.64135,382.38585 488.33461,380.54216 493.50149,374.79837 497.91693,366.50177 501.39994,363.31077 505.25133,355.65238 508.54749,346.50485 511.28264,340.38877 513.83197,332.73037 516.00879,325.49744 520.4135,312.68026 524.44423,301.4054 526.80953,288.21594 528.43059,276.51561 529.68023,258.43329 529.07794,240.29778 528.7073,224.13005 526.11281,207.53686 521.47979,188.70997 515.73484,172.11678 509.80458,158.3423 503.13303,146.21651 495.21056,131.00608 485.38856,120.58215 476.67848,111.22189 467.59776,103.13803 455.32025,94.096865 445.68357,88.353068 435.49092,82.396537 421.59186,77.078206 409.36068,73.036275 396.01758,69.207077 384.34237,67.758884 369.98,66.522289 360.71396,66.138327 351.81856,67.035221 z" />
+
+                <Path x:Name="Barriga"
+
+      Height="241"
+      Width="281"
+      Fill="#FFF9F3E3"
+      Stroke="Black"
+      Stretch="Fill"
+      HorizontalAlignment="Center"
+      Canvas.Left="0.567"
+      Canvas.Top="86"
+      VerticalAlignment="Center"
+      Data="M227.45,156.49 L219.51236,164.03419 213.41373,174.40388 208.21206,191.78633 204.70394,207.71767 205.42815,231.44592 205.16598,248.42295 208.29636,270.2717 217.42219,291.20361 225.69911,308.54922 239.49397,327.8166 254.18484,343.76803 276.65561,358.57223 304.07775,372.98286 326.30632,379.34049 363.60477,388.65701 385.66923,391.10657 407.06416,391.5896 429.5386,390.88825 442.45864,387.13456 462.19057,378.89902 481.97661,369.82023 496.5006,364.68873 499.49084,351.66263 504.22559,339.426 504.68877,304.295 502.15284,286.33478 494.01039,263.44042 479.35647,244.39552 463.36247,224.54047 444.16967,207.15496 428.81543,194.90607 410.95546,186.01575 392.40242,179.15045 379.60722,175.79188 375.55541,173.42113 367.87828,180.13826 354.86983,185.86758 338.23607,189.22614 316.05772,187.05295 304.7553,181.32363 293.45287,174.80407 286.41551,168.48206 279.5914,162.95031 276.60585,161.66615 272.98055,163.64177 263.17089,166.01253 252.08172,166.21009 241.63231,164.0369 233.31543,159.2954 229.90337,154.75145 z" />
+
+                <Path x:Name="Marca1"
+      Height="50"
+      Width="39"
+      Fill="#FFF4F4F5"
+      Stroke="Black"
+      Stretch="Fill"
+      HorizontalAlignment="Left"
+      Canvas.Left="252"
+      Canvas.Top="74"
+      VerticalAlignment="Top"
+      Data="M465.8,143.14 L458.29999,147.98 457.54999,158.27951 463.22186,167.40107 470.23436,177.88931 478.16212,184.50107 489.11908,188.29877 495.32404,184.19685 498.45389,174.03612 495.33227,161.24114 490.59603,151.83306 484.13752,145.43557 477.24844,142.04866 z" />
+
+                <Path x:Name="Marca3"
+      Fill="#FFF4F4F5"
+      Height="42"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="22"
+      HorizontalAlignment="Left"
+      Canvas.Left="309"
+      Canvas.Top="179"
+      VerticalAlignment="Top"
+      Data="M521.46667,246.57333 L514.50001,250.44667 514.00238,263.75158 517.45017,279.282 525.41209,285.70189 532.29252,278.77328 535.71348,265.53956 533.33562,257.39572 528.92447,252.30583 z" />
+
+                <Path x:Name="Marca2"
+      Fill="#FFF4F4F5"
+      Height="24"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="19"
+      HorizontalAlignment="Left"
+      Canvas.Left="273"
+      Canvas.Top="149"
+      VerticalAlignment="Top"
+      Data="M483.06667,219.90667 L478.36668,228.38 482.15801,235.65999 489.67803,241.12814 495.23946,239.08381 495.23946,229.4634 493.14599,222.10662 488.64658,216.44756 z" />
+
+                <Path x:Name="Bigote1"
+      Fill="#FFF4F4F5"
+      Height="5"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="10"
+      HorizontalAlignment="Left"
+      Canvas.Left="91"
+      Canvas.Top="78"
+      VerticalAlignment="Top"
+      Data="M303.73333,146.40667 L296.26241,150.34315 z" />
+
+                <Path x:Name="Bigote2"
+      Fill="#FFF4F4F5"
+      Height="7"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="3"
+      HorizontalAlignment="Left"
+      Canvas.Left="53"
+      Canvas.Top="68"
+      VerticalAlignment="Center"
+      Data="M260.4,142.14 L258.56666,136.31333 z" />
+
+                <Path x:Name="OjoDer"
+      Fill="#FF101011"
+      Height="37"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="40"
+      Opacity="0.995"
+      HorizontalAlignment="Left"
+      Canvas.Left="130"
+      Canvas.Top="47"
+      VerticalAlignment="Top"
+      Data="M350,116.70667 L342.96667,120.84667 338.11033,126.37356 335.36909,135.33156 337.54746,143.8844 344.05009,151.21152 352.63357,153.23149 360.27471,151.80631 365.86252,148.08221 370.0236,141.06371 372.68685,132.18316 370.16711,124.4485 365.70174,118.57588 360.2157,115.99765 354.34692,115.36645 z">
+                    <Path.RenderTransform>
+                        <CompositeTransform x:Name="OjoDerTransform"/>
+                    </Path.RenderTransform>
+                </Path>
+
+                <Path x:Name="OjoIzq"
+      Fill="#FF040405"
+      Height="30"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="27"
+      HorizontalAlignment="Left"
+      Canvas.Left="57"
+      Canvas.Top="29"
+      VerticalAlignment="Top"
+      Data="M264,114.74 L262.43333,120.78 264.65278,125.65227 269.16566,125.49354 273.42946,121.92226 277.51023,115.5733 280.0709,110.15023 280.98805,103.7944 279.39423,98.510492 275.8736,98.423138 271.97235,101.08971 267.78564,105.97218 265.02622,111.4806 z">
+                    <Path.RenderTransform>
+                        <CompositeTransform x:Name="OjoIzqTransform"/>
+                    </Path.RenderTransform>
+                </Path>
+
+                <Path x:Name="PupilaDer"
+      Fill="#FFF4F4F5"
+      Height="16"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="17"
+      HorizontalAlignment="Left"
+      Canvas.Left="144"
+      Canvas.Top="51"
+      VerticalAlignment="Top"
+      Data="M355.075,118.94 L349.85001,121.18 348.36088,126.4888 348.89241,131.70824 354.03992,134.19804 359.74694,135.44048 365.06994,132.84441 366.15604,126.68423 364.57115,122.50411 361.34578,119.86403 358.12041,118.764 z">
+                    <Path.RenderTransform>
+                        <CompositeTransform x:Name="PupilaDerTransform"/>
+                    </Path.RenderTransform>
+                </Path>
+
+                <Path x:Name="PupilaIzq"
+      Fill="#FFF4F4F5"
+      Height="13"
+      Stroke="Black"
+      Stretch="Fill"
+      Width="12"
+      HorizontalAlignment="Left"
+      Canvas.Left="70"
+      Canvas.Top="34"
+      VerticalAlignment="Top"
+      Data="M279.81667,103.12333 L276.26668,105.08 275.7194,108.82049 276.47056,111.75453 279.25672,113.50315 282.31603,112.39283 283.29179,110.75722 284.34353,108.05218 284.84661,104.84387 283.94773,103.20826 282.39886,102.64209 z">
+                    <Path.RenderTransform>
+                        <CompositeTransform x:Name="PupilaIzqTransform"/>
+                    </Path.RenderTransform>
+                </Path>
+
+                <Path x:Name="OrejaDer"
+      Width="53"
+      Height="43"
+      Fill="#FFB4C8E1"
+      Stroke="Black"
+      Stretch="Fill"
+      HorizontalAlignment="Left"
+      Canvas.Left="175"
+      Canvas.Top="11"
+      VerticalAlignment="Top"
+      Data="M379.775,89.29 L384.64999,84.880001 390.47562,81.010219 398.13629,78.826422 410.26441,78.397417 419.74471,82.743557 426.54909,89.061257 429.74692,97.557474 428.93007,107.76552 425.08607,116.98501 420.28108,122.39771 410.4789,111.70145 406.6349,106.88237 406.0583,100.17756 403.55971,97.034684 399.13911,95.777533 394.14192,95.568007 388.95253,93.26323 382.41774,90.539402 z" />
+
+                <Ellipse x:Name="TaparOreja"
+         Height="47"
+         Width="56"
+         Fill="#FFB4C8E1"
+         Stroke="#FFB4C8E1"
+         HorizontalAlignment="Left"
+         Canvas.Left="167"
+         Canvas.Top="16"
+         VerticalAlignment="Top" />
+
+
+                <Path x:Name="DienteIzq"
+      Height="31"
+      Width="25"
+      Fill="#FFF4F4F5"
+      Stroke="Black"
+      Stretch="Fill"
+      HorizontalAlignment="Center"
+      VerticalAlignment="Center"
+      Canvas.Left="26.967"
+      Canvas.Top="92.44"
+      Data="M29.716667,92.44 L27.766334,96.340002 27.090896,101.76575 27.635987,107.06321 28.052471,113.39992 30.271862,120.28676 31.619379,122.30896 35.921707,117.96137 39.346747,114.11159 41.577648,110.66007 44.038214,105.35003 45.897408,100.03999 46.451061,97.783227 44.651631,97.783227 41.270372,97.517725 37.670967,96.853971 34.725999,95.924714 32.108249,93.269696 z" />
+
+                <Path x:Name="DienteDer"
+      Height="30"
+      Width="29"
+      Fill="#FFF4F4F5"
+      Stroke="Black"
+      Stretch="Fill"
+      HorizontalAlignment="Center"
+      VerticalAlignment="Center"
+      Canvas.Left="100.1"
+      Canvas.Top="117.307"
+      Data="M102.2,117.30667 L100.9,121.073 99.859991,127.75793 100.17199,134.56677 102.356,138.30614 106.0168,144.06477 107.90489,145.49791 113.80447,143.39134 117.83288,140.66943 123.54873,137.75309 127.98542,134.38311 130.83758,130.75389 132.10029,126.41179 133.13515,123.30103 132.81824,120.57912 129.01537,120.70873 121.25116,120.06066 115.86376,119.80143 109.68409,119.5422 106.19812,118.76451 z" />
+
+                <Image x:Name="BolaAgua"
+       Source="Assets/BolaAgua.png"
+       Width="100"
+       Height="100"
+       Visibility="Collapsed"
+       Canvas.Left="215"
+       Canvas.Top="144">
+                    <Image.RenderTransform>
+                        <CompositeTransform x:Name="BolaAguaTransform"/>
+                    </Image.RenderTransform>
+                </Image>
+
+                <Image x:Name="Escudo"
+       Source="Assets/Escudo.png"
+       Width="620"
+       Height="620"
+       Visibility="Collapsed"
+       Canvas.Left="-125"
+       Canvas.Top="-140"
+       IsHitTestVisible="False"
+       RenderTransformOrigin="0.5,0.5">
+                    <Image.RenderTransform>
+                        <CompositeTransform x:Name="EscudoTransform" ScaleX="1.5" ScaleY="1.5"/>
+                    </Image.RenderTransform>
+                </Image>
+            </Canvas>
+
+        </Canvas>
+        
+        <TextBlock x:Name="txtNombre"
+           Text="SPHEAL"
+           FontSize="50"
+           FontWeight="Bold"
+           Foreground="Black"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Bottom"
+           Margin="0,10,0,30"/>
+
+
+        <!-- Barras de vida y energía apiladas verticalmente -->
+        <StackPanel Orientation="Vertical"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Margin="0,20,0,0"
+            Spacing="25" Width="800">
+
+            <!-- VIDA -->
+            <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+                <Image Source="Assets/corazon.png" Width="45" Height="45" VerticalAlignment="Center"/>
+                <ProgressBar x:Name="pbVida" Width="650" Height="45" Minimum="0" Maximum="100" Value="60" Foreground="Red"/>
+                <Image x:Name="PocionVida" Source="Assets/PocionVida.png" Width="45" Height="45" VerticalAlignment="Center" Visibility="Visible" Tapped="PocionVida_Tapped"/>
+            </StackPanel>
+
+            <!-- ENERGÍA -->
+            <StackPanel Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+                <Image Source="Assets/rayo.png" Width="45" Height="45" VerticalAlignment="Center"/>
+                <ProgressBar x:Name="pbEnergia" Width="650" Height="45" Minimum="0" Maximum="100" Value="40" Foreground="Yellow"/>
+                <Image x:Name="PocionEnergia" Source="Assets/PocionEnergia.png" Width="45" Height="45" VerticalAlignment="Center" Visibility="Visible" Tapped="PocionEnergia_Tapped"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Viewbox>
+    </Grid>
+</UserControl>

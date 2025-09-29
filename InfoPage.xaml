@@ -1,0 +1,61 @@
+﻿<Page
+    x:Class="IPOkemon_RHL_EGV.Paginas.InfoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:IPOkemon_RHL_EGV.Paginas">
+
+    <Page.Resources>
+        <FontFamily x:Key="PokemonFont">/Assets/PokemonSolidNormal-xyWR.ttf#Pokemon Solid</FontFamily>
+    </Page.Resources>
+
+    <Grid>
+        
+        <Image Source="ms-appx:///Assets/fondoPokemon.jpg" Stretch="UniformToFill" />
+
+        
+        <Rectangle Fill="#AA000000" />
+
+        
+        <ScrollViewer>
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40" Width="700" Spacing="20">
+
+                
+                <TextBlock Text="IPOkemon 2025"
+                           FontSize="48"
+                           FontFamily="{StaticResource PokemonFont}"
+                           Foreground="Yellow"
+                           FontWeight="Bold"
+                           TextAlignment="Center"
+                           Margin="0,30,0,10"/>
+
+                
+                <TextBlock Text="¡Bienvenido a IPOkemon! Una app educativa y divertida donde puedes coleccionar Pokémon, ver sus datos y enfrentarlos en duelos por turnos."
+                           FontSize="20"
+                           Foreground="White"
+                           TextWrapping="Wrap"
+                           TextAlignment="Center"/>
+
+                <TextBlock Text="Esta aplicación ha sido desarrollada para la asignatura de Interacción Persona–Ordenador 2 (IPO2)."
+                           FontSize="18"
+                           Foreground="White"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"/>
+
+               
+                <StackPanel Margin="0,30,0,0">
+                    <TextBlock Text="Autores:"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="LightSkyBlue"
+                               TextAlignment="Center"/>
+
+                    <TextBlock Text="• Rodrigo de la Hoz López
+• Elías González Valdepeñas"
+                               FontSize="18"
+                               Foreground="White"
+                               TextAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

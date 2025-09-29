@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "IPOkemon_RHL_EGV": {
+      "commandName": "MsixPackage"
+    }
+  }
+}

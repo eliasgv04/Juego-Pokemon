@@ -1,0 +1,90 @@
+﻿<Page
+    x:Class="IPOkemon_RHL_EGV.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:IPOkemon_RHL_EGV"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+
+    <Page.Resources>
+        <FontFamily x:Key="PokemonFont">/Assets/PokemonSolidNormal-xyWR.ttf#Pokemon Solid</FontFamily>
+
+        <Style x:Key="PokemonMenuButton" TargetType="Button">
+            <Setter Property="Width" Value="220"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontFamily" Value="/Assets/PokemonSolidNormal-xyWR.ttf#Pokemon Solid"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Background" Value="#FF1A1A1A"/>
+            <Setter Property="BorderBrush" Value="Yellow"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Normal"/>
+                                    <VisualState x:Name="PointerOver">
+                                        <Storyboard>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="border"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleX)"
+                                                To="1.1" Duration="0:0:0.1"/>
+                                            <DoubleAnimation
+                                                Storyboard.TargetName="border"
+                                                Storyboard.TargetProperty="(UIElement.RenderTransform).(CompositeTransform.ScaleY)"
+                                                To="1.1" Duration="0:0:0.1"/>
+                                        </Storyboard>
+                                    </VisualState>
+                                    <VisualState x:Name="Pressed"/>
+                                    <VisualState x:Name="Disabled"/>
+                                </VisualStateGroup>
+                            </VisualStateManager.VisualStateGroups>
+
+                            <Border x:Name="border"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="12"
+                                    RenderTransformOrigin="0.5,0.5">
+                                <Border.RenderTransform>
+                                    <CompositeTransform/>
+                                </Border.RenderTransform>
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  ContentTemplate="{TemplateBinding ContentTemplate}"/>
+                            </Border>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <SplitView x:Name="sView" DisplayMode="Inline" IsPaneOpen="True" OpenPaneLength="240">
+            <SplitView.Pane>
+                <StackPanel Background="#AA000000"
+                            Width="240"
+                            Padding="10"
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Left"
+                            Spacing="15">
+                    <Button Style="{StaticResource PokemonMenuButton}" Content="Inicio" Click="IrAInicio_Click"/>
+                    <Button Style="{StaticResource PokemonMenuButton}" Content="Colección" Click="IrAColeccion_Click"/>
+                    <Button Style="{StaticResource PokemonMenuButton}" Content="Pokédex" Click="IrADatos_Click"/>
+                    <Button Style="{StaticResource PokemonMenuButton}" Content="Duelo" Click="IrADuelo_Click"/>
+                    <Button Style="{StaticResource PokemonMenuButton}" Content="Información" Click="IrAInfo_Click"/>
+                </StackPanel>
+            </SplitView.Pane>
+
+            <SplitView.Content>
+                <Frame x:Name="MarcoPrincipal"/>
+            </SplitView.Content>
+        </SplitView>
+    </Grid>
+</Page>
